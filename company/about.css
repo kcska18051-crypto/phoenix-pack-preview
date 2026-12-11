@@ -81,10 +81,16 @@
 .company-profile__links > li { margin: 0; padding: 0; list-style: none; }
 .company-profile__benefits > li::before,
 .company-profile__links > li::before { content: none; }
-.company-profile__benefits > li {
-  border-top: 1px solid var(--stroke_black, #ddd);
-  padding-top: 17px;
+.company-profile__icon-tile {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  background: #f5f5f5;
 }
+
+.company-profile__benefits h3 { margin-top: 16px; }
 .company-profile__icon,
 .company-profile__links span { color: var(--theme-base-color); }
 
