@@ -162,7 +162,8 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: var(--company-surface);
+  background: #fff;
+  border: 1px solid var(--theme-base-color);
   padding: 12px;
 }
 .company-profile__product:hover span,
