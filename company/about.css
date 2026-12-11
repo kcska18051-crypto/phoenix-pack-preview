@@ -106,7 +106,6 @@
 }
 .company-profile__links a:hover,
 .company-profile__links a:focus-visible { background: var(--company-surface); }
-#company-geography ~ p a { color: var(--company-accent-text, #c8131b); text-decoration: underline; }
 
 .company-profile__cta {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -137,4 +136,64 @@
   .company-profile__split--production > :last-child { grid-area: auto; }
   .company-profile__placeholder { max-height: 250px; }
   .company-profile__stats dd { font-size: clamp(20px, 6vw, 32px); }
+}
+
+.company-profile__products,
+.company-profile__regions {
+  display: grid;
+  gap: var(--company-gap);
+}
+.company-profile__products {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.company-profile__products > li { margin: 0; padding: 0; list-style: none; }
+.company-profile__products > li::before { content: none; }
+.company-profile__product {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}
+.company-profile__product img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--company-surface);
+  padding: 12px;
+}
+.company-profile__product:hover span,
+.company-profile__product:focus-visible span { text-decoration: underline; }
+.company-profile .company-profile__catalog-button {
+  background-color: var(--company-accent-text, #c8131b);
+  border-color: var(--company-accent-text, #c8131b);
+}
+.company-profile .company-profile__catalog-button:hover {
+  background-color: #a70e15;
+  border-color: #a70e15;
+}
+.company-profile .company-profile__service { align-items: flex-start; padding: 18px 16px; }
+.company-profile__service h3,
+.company-profile__regions h3 { margin-top: 0; }
+.company-profile__service p { color: var(--basic_text_black, #444); font-weight: 400; }
+.company-profile__regions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+.company-profile__regions > section {
+  border-top: 2px solid var(--theme-base-color);
+  padding-top: 14px;
+}
+.company-profile__delivery {
+  color: var(--company-accent-text, #c8131b);
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .company-profile__products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .company-profile__regions { grid-template-columns: minmax(0, 1fr); }
 }
