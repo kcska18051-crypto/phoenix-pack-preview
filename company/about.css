@@ -1,102 +1,134 @@
 .company-profile {
-  --company-gap: clamp(16px, 2vw, 24px);
-  --company-section-gap: clamp(36px, 5vw, 64px);
+  --company-gap: clamp(18px, 2.4vw, 32px);
+  --company-section-gap: clamp(36px, 4vw, 54px);
+  --company-surface: var(--darkerblack_bg_black, #f7f7f7);
+  --company-accent-text: color-mix(in srgb, var(--theme-base-color) 76%, #000);
   text-align: left;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
-.company-profile__section + .company-profile__section {
-  margin-top: var(--company-section-gap);
+.company-profile__section + .company-profile__section { margin-top: var(--company-section-gap); }
+.company-profile h2 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 2.2vw, 28px);
+  line-height: 1.24;
 }
-
-.company-profile h2 { margin: 0 0 16px; }
-.company-profile h3 { margin: 12px 0 8px; font-size: 1.125em; }
-.company-profile p { margin: 0 0 14px; }
+.company-profile h3 { margin: 12px 0 7px; font-size: 18px; line-height: 1.32; }
+.company-profile p { margin: 0 0 12px; }
 .company-profile p:last-child { margin-bottom: 0; }
 
-.company-profile__split {
+.company-profile__split,
+.company-profile__cta {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: var(--company-gap);
-  align-items: center;
+  align-items: start;
 }
+
+.company-profile__split--production { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.company-profile__split--production > :first-child { grid-area: 1 / 2; }
+.company-profile__split--production > :last-child { grid-area: 1 / 1; }
 
 .company-profile__placeholder {
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: 168px;
   aspect-ratio: 16 / 10;
-  padding: 20px;
-  background: var(--darkerblack_bg_black, #f7f7f7);
+  padding: 16px;
+  background: var(--company-surface);
   text-align: center;
+  font-size: 15px;
 }
 
 .company-profile__stats,
 .company-profile__benefits,
 .company-profile__links {
   display: grid;
-  gap: var(--company-gap);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.company-profile__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.company-profile__benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.company-profile__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
-.company-profile__stats > div,
-.company-profile__benefits > li { padding: clamp(14px, 2vw, 24px); }
+.company-profile__stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 22px 0;
+  border-radius: var(--theme-border-radius);
+  background: var(--company-surface);
+}
 
 .company-profile__stats > div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 8px;
+  padding: 4px clamp(14px, 2vw, 26px);
 }
-
-.company-profile__stats dt { font-weight: normal; }
+.company-profile__stats > div + div { border-inline-start: 1px solid var(--stroke_black, #ddd); }
+.company-profile__stats dt { font-weight: normal; font-size: 15px; line-height: 1.45; hyphens: auto; overflow-wrap: anywhere; }
 .company-profile__stats dd {
-  color: var(--theme-base-color);
+  color: var(--company-accent-text, #c8131b);
   margin: 0;
-  font-size: clamp(20px, 2.5vw, 32px);
-  line-height: 1.1;
+  font-size: clamp(24px, 3.2vw, 44px);
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
 }
-.company-profile__stats small { display: block; font-size: .5em; }
-.company-profile__stats dd:not(:has(small)) { padding-top: .55em; }
 
+.company-profile__benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px var(--company-gap); }
+.company-profile__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
 .company-profile__benefits > li,
-.company-profile__links > li { margin: 0; padding-left: 0; list-style: none; }
-.company-profile__benefits > li { padding-left: clamp(14px, 2vw, 24px); }
+.company-profile__links > li { margin: 0; padding: 0; list-style: none; }
 .company-profile__benefits > li::before,
 .company-profile__links > li::before { content: none; }
+.company-profile__benefits > li {
+  border-top: 1px solid var(--stroke_black, #ddd);
+  padding-top: 17px;
+}
 .company-profile__icon,
 .company-profile__links span { color: var(--theme-base-color); }
 
-.company-profile__links a,
-.company-profile__actions {
+.company-profile__links { margin-top: 16px; }
+.company-profile__links a {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
+  height: 100%;
+  padding: 14px 12px;
+  border-top: 1px solid var(--stroke_black, #ddd);
 }
-.company-profile__links a { height: 100%; justify-content: space-between; padding: 12px 16px; }
-.company-profile__links a:hover { border-color: var(--theme-base-color); }
+.company-profile__links a:hover,
+.company-profile__links a:focus-visible { background: var(--company-surface); }
+#company-geography ~ p a { color: var(--company-accent-text, #c8131b); text-decoration: underline; }
 
 .company-profile__cta {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   padding: clamp(18px, 3vw, 36px);
+  background: var(--company-surface);
   border-inline-start: 3px solid var(--theme-base-color);
 }
-.company-profile__actions { flex-wrap: wrap; margin-top: 18px; }
+.company-profile__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .company-profile__actions a { font-weight: 600; white-space: nowrap; }
+.company-profile__actions .btn { background-color: var(--company-accent-text, #c8131b); border-color: var(--company-accent-text, #c8131b); }
+.company-profile__actions .btn:hover { background-color: #a70e15; border-color: #a70e15; }
 
 @media (max-width: 991px) {
   .company-profile__stats,
   .company-profile__benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .company-profile__stats { row-gap: 20px; }
+  .company-profile__stats > div:nth-child(odd) { border-inline-start: 0; }
 }
-@media (max-width: 599px) {
+
+@media (max-width: 640px) {
+  .company-profile { font-size: 15px; }
   .company-profile__split,
+  .company-profile__cta,
   .company-profile__benefits,
   .company-profile__links { grid-template-columns: minmax(0, 1fr); }
-  .company-profile__placeholder { max-height: 240px; }
+  .company-profile__split--production > :first-child,
+  .company-profile__split--production > :last-child { grid-area: auto; }
+  .company-profile__placeholder { max-height: 250px; }
+  .company-profile__stats dd { font-size: clamp(20px, 6vw, 32px); }
 }
