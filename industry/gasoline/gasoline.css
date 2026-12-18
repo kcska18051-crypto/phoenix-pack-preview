@@ -1,0 +1,42 @@
+.fuel { padding-bottom: 48px; font-size: 16px; line-height: 1.6; }
+.fuel h2 { margin: 0; font-size: clamp(23px, 2vw, 28px); line-height: 1.25; }
+.fuel h3 { margin: 14px 0 0; font-size: 18px; line-height: 1.35; color: inherit; }
+.fuel p { margin: 14px 0 0; }
+.fuel section { margin-top: 48px; scroll-margin-top: 110px; }
+.fuel-intro { display: grid; grid-template-columns: 35% 1fr; gap: 5%; align-items: center; }
+.fuel-intro > img { width: 100%; height: 280px; object-fit: contain; }
+.fuel-intro > div { max-width: 740px; }
+.fuel-actions, .fuel-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.fuel-actions { margin-top: 22px; }
+.fuel-heading { justify-content: space-between; }
+.fuel-heading a, .fuel-actions a.dark_link, .fuel-back { font-weight: 600; font-size: 15px; }
+.fuel-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; margin-top: 22px; }
+.fuel-model { display: flex; flex-direction: column; padding: 20px; }
+.fuel-model img { width: 100%; height: 175px; object-fit: contain; }
+.fuel-model dl { margin: 12px 0 18px; color: #555; font-size: 14px; }
+.fuel-model dl div { display: flex; flex-wrap: wrap; gap: 0 8px; justify-content: space-between; }
+.fuel-model dt { font-weight: 400; }
+.fuel-model dd { margin: 0; }
+.fuel-model span { margin-top: auto; color: #bd111a; font-size: 15px; font-weight: 600; }
+.fuel-model:hover, .fuel-model:focus-visible { border-color: var(--theme-base-color); }
+.fuel-articles { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.fuel-articles img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+.fuel-back { display: inline-block; margin-top: 32px; }
+@media (max-width: 1120px) {
+  .fuel-grid:not(.fuel-articles) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .fuel-intro, .fuel-articles { grid-template-columns: 1fr; gap: 20px; }
+  .fuel-intro > img { height: 185px; }
+  .fuel section { margin-top: 34px; }
+  .fuel { font-size: 15px; }
+  .fuel-model { padding: 14px; }
+  .fuel-model img { height: 125px; }
+}
+@media (max-width: 520px) {
+  .fuel-grid:not(.fuel-articles) { grid-template-columns: 1fr; gap: 12px; }
+  .fuel-model { display: grid; grid-template-columns: 30% 1fr; gap: 6px 12px; }
+  .fuel-model img { grid-row: 1 / 4; align-self: center; }
+  .fuel-model h3, .fuel-model dl { margin: 0; }
+  .fuel-model dl div { justify-content: flex-start; }
+}
