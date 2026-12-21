@@ -129,6 +129,7 @@
 
 <style>i.svg{font-style:normal}</style><meta content="noindex, nofollow" name="robots"/><link href="../industry.css?v=cards3" rel="stylesheet"/>
 <link rel="stylesheet" href="../gasoline/gasoline.css?v=1"/>
+<link rel="stylesheet" href="request.css?v=1"/>
 </head>
 <body class="site_s1 header_padding-150 side_left region_confirm_normal header_fill_gray all_title_1 menu_lowercase_n fixed_y mfixed_y mfixed_view_scroll_top title_position_left mmenu_leftside mheader-v1 footer-v1 fill_bg_ header-v5 title-v2 bottom-icons-panel_n with_phones theme-light hide_menu_page" data-site="/" id="main">
 <div class="bx_areas"></div>
@@ -2338,7 +2339,7 @@
       <p>Для розничной фасовки моторного масла сравните жестяные банки на 4 и 5 л, а для поставок в автосервисы — канистры на 10 и 18 л.</p>
       <p>Укажите марку масла, размер партии и диаметр горловины, который подходит для вашей линии розлива. Для нанесения логотипа и маркировки на корпус можно заказать <a href="https://phoenix-pack.ru/services/litografirovanie/">литографирование жести</a>.</p>
       <div class="fuel-actions">
-        <a class="btn btn-default" href="tel:+74994180109">+7 499 418-01-09</a>
+        <button type="button" class="btn btn-default" id="oil-open" aria-haspopup="dialog" aria-controls="oil-request">Подобрать тару</button>
         <a class="dark_link" href="#models">Сравнить модели ↓</a>
       </div>
     </div>
@@ -3230,5 +3231,29 @@ if (typeof logo_depend_banners === 'function') {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
-</script></body>
+</script><dialog id="oil-request" aria-labelledby="oil-title">
+  <button type="button" id="oil-close" aria-label="Закрыть">×</button>
+  <h2 id="oil-title">Подбор тары для моторного масла</h2>
+  <form method="dialog">
+    <div class="oil-fields">
+      <label>Марка или вязкость масла<input class="form-control" name="oil" placeholder="Например, 5W-30" maxlength="60"></label>
+      <label>Размер партии, шт.<input class="form-control" name="quantity" type="number" min="1" max="999999999" placeholder="Например, 500"></label>
+      <label class="oil-wide">Объём тары<select class="form-control" name="volume">
+        <option>Нужна консультация</option><option>4 л</option><option>5 л</option><option>10 л</option><option>18 л</option><option>Другой объём</option>
+      </select></label>
+      <label class="oil-wide">Комментарий<textarea class="form-control" name="details" maxlength="350" placeholder="Другой объём, диаметр горловины или требования к оформлению"></textarea></label>
+      <label>Ваше имя <span>*</span><input class="form-control" name="person" autocomplete="name" required pattern=".*\S.*" maxlength="60"></label>
+      <label>Телефон <span>*</span><input class="form-control" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required maxlength="25" pattern="[+]?(?:[\s\(\)\-]*[0-9]){7,15}[\s\)]*" title="Укажите телефон с кодом города или оператора"></label>
+      <label class="oil-wide">E-mail<input class="form-control" name="email" type="email" autocomplete="email" maxlength="100"></label>
+    </div>
+    <label class="oil-consent"><input type="checkbox" required><span>Я даю <a href="https://phoenix-pack.ru/include/privacy-policy.php" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="https://phoenix-pack.ru/include/licenses_detail.php" target="_blank" rel="noopener">политику конфиденциальности</a>.</span></label>
+    <button class="btn btn-default" type="submit">Подготовить заявку</button>
+    <div class="oil-note">Откроется черновик письма. Отправьте его из своей почты.</div>
+    <div id="oil-fallback" hidden>Если почта не открылась, скопируйте заявку и отправьте на ark1196@yandex.ru.
+      <textarea class="form-control" aria-label="Текст заявки" readonly></textarea>
+    </div>
+  </form>
+</dialog>
+<script src="request.js?v=1"></script>
+</body>
 </html>
