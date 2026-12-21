@@ -14,10 +14,10 @@
   form.onsubmit = event => {
     event.preventDefault();
     const fields = new FormData(form);
-    const lines = ['Прошу подобрать тару для моторного масла.'];
+    const lines = [];
     for (const [key, label] of Object.entries({
-      oil: 'Марка или вязкость масла', volume: 'Объём тары', quantity: 'Размер партии, шт.',
-      details: 'Комментарий', person: 'Имя', phone: 'Телефон', email: 'E-mail'
+      person: 'Имя', phone: 'Телефон', email: 'E-mail',
+      product: 'Продукт', message: 'Сообщение'
     })) {
       const value = fields.get(key).trim();
       if (value) lines.push(label + ': ' + value);

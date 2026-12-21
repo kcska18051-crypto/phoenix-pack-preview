@@ -1,36 +1,36 @@
 #oil-request {
-  width: min(570px, 94vw);
+  width: min(490px, 94vw);
   max-height: 92vh;
   max-height: 92dvh;
   margin: auto;
-  padding: 32px;
+  padding: 32px 40px 40px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 4px;
   color: #333;
   background: white;
   overflow: auto;
   overscroll-behavior: contain;
   text-align: left;
 }
-#oil-request::backdrop { background: rgba(0,0,0,.5); }
+#oil-request::backdrop { background: rgba(24,30,38,.58); }
 body:has(#oil-request[open]) { overflow: hidden; }
 #oil-close { position: absolute; right: 5px; top: 5px; background: transparent; border: none; width: 44px; height: 44px; color: #666; font-size: 28px; }
-#oil-title { margin: 0 20px 22px 0; font-size: 23px; line-height: 1.25; }
+#oil-title { margin: 0 20px 22px 0; font-size: 21px; line-height: 1.25; }
 #oil-request form { margin: 0; }
-.oil-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px; }
-.oil-wide { grid-column: 1/-1; }
-#oil-request label { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.oil-fields { display: grid; gap: 15px; margin-bottom: 20px; }
+#oil-request label { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: #666; }
 .oil-fields span { color: var(--theme-base-color, #e31e24); }
-#oil-request .form-control { display: block; margin: 5px 0 0; padding: 9px 12px; width: 100%; height: 42px; font: inherit; color: #333; background-color: #f8f8f8; border: 1px solid #ddd; border-radius: 4px; }
-#oil-request textarea.form-control { height: 74px; resize: vertical; }
+#oil-request .form-control { display: block; margin: 5px 0 0; padding: 9px 12px; width: 100%; height: 42px; font-size: 14px; color: #333; background-color: #f8f8f8; border: 1px solid #ddd; border-radius: 4px; }
+#oil-request textarea.form-control { height: 82px; resize: vertical; }
 #oil-request :focus-visible { outline: 2px solid var(--theme-base-color, #e31e24); outline-offset: 1px; }
-#oil-request .oil-consent { display: flex; gap: 10px; margin: 18px 0; font-size: 13px; }
+#oil-request .oil-consent { display: flex; gap: 10px; margin: 0 0 16px; font-size: 13px; }
 .oil-consent input { flex: none; width: 16px; height: 16px; margin: 2px 0; accent-color: var(--theme-base-color, #e31e24); }
-.oil-note, #oil-fallback { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #666; }
+#oil-request .btn { margin-top: 10px; }
+#oil-fallback { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #666; }
 @media(max-width: 560px) {
   #oil-request { padding: 22px 18px; }
   #oil-title { font-size: 20px; }
-  .oil-fields { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .oil-fields { gap: 10px; }
   #oil-request .form-control { font-size: 16px; }
   #oil-request .btn { width: 100%; }
 }
