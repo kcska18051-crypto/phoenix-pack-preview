@@ -1,70 +1,52 @@
-#industry { padding-bottom: 52px; }
-#industry > p { margin: 0 0 30px; font-size: 16px; }
-.industry-list h2 { font-size: 25px; line-height: 1.3; }
-.industry-grid { display: grid; }
-.industry-card { position: relative; display: grid; align-items: center; background: white; }
-.industry-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.industry-card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; color: #222; }
-.industry-card p { margin: 0; font-size: 15px; line-height: 1.5; color: #555; }
-.industry-card > span { position: absolute; right: 11px; color: var(--theme-base-color); font-size: 21px; }
-.industry-card:hover, .industry-card:focus-visible { border-color: var(--theme-base-color); }
-.industry-card:hover h3, .industry-card:focus-visible h3 { color: var(--theme-base-color); }
+#industry { padding-bottom: 64px; }
+#industry > p { margin: 0 0 50px; font-size: 17px; line-height: 1.55; }
+.industry-list section + section { margin-top: 68px; padding-top: 54px; border-top: 1px solid #e8e8e8; }
+.industry-list h2 { margin: 0 0 34px; font-size: 29px; line-height: 1.25; }
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px 0;
+}
+.industry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(18px, 2.6vw, 46px);
+  text-align: center;
+}
+#industry .industry-card img { display: block; width: min(100%, 230px); height: clamp(165px, 15vw, 220px); object-fit: contain; }
+.industry-card h3 { margin: 24px 0 10px; font-size: 21px; line-height: 1.3; color: #292929; }
+.industry-card span, .industry-more span { color: var(--theme-base-color); margin-left: 5px; white-space: nowrap; }
+.industry-card p { margin: 0 auto; max-width: 34ch; font-size: 15px; line-height: 1.55; color: #666; }
+.industry-card:hover :is(h2,h3), .industry-card:focus-visible :is(h2,h3) { color: var(--theme-base-color); }
+.industry-card:focus-visible { outline: 2px solid var(--theme-base-color); outline-offset: 4px; }
+.industry-more { display: block; width: fit-content; margin: 36px auto 0; text-align: center; }
+.industry-storage .industry-card { flex-direction: row; gap: 34px; text-align: left; }
+#industry .industry-storage img { width: 150px; height: 150px; }
+.industry-storage h2 { margin-bottom: 12px; }
+.industry-storage p { max-width: none; }
 @media (min-width: 992px) {
   #main .header-menu__wrapper > .header-menu__item { margin-inline: clamp(9px, 1vw, 18px); }
 }
-#industry [hidden] { display: none; }
-#industry > p { margin-bottom: 26px; }
-.industry-tools:not([hidden]) + .industry-list { min-width: 0; }
-.industry-layout:has(.industry-tools:not([hidden])) {
-  display: grid;
-  grid-template-columns: clamp(280px, 24%, 335px) minmax(0,1fr);
-  gap: clamp(24px, 3vw, 48px);
+@media (min-width: 761px) {
+  .industry-grid .industry-card:not(:nth-child(3n+1)) { border-left: 1px solid #eee; }
 }
-.industry-tools { min-width: 0; }
-.industry-find { position: relative; width: 100%; display: block; margin: 0 0 16px; color: #777; }
-.industry-find svg { position: absolute; top: 15px; left: 16px; pointer-events: none; }
-.industry-find input, .industry-tools select {
-  display: block; width: 100%; height: 48px; border: 1px solid #ddd; border-radius: 4px;
-  font-family: inherit; font-size: 16px; font-weight: 400;
-  color: #333; background: white; padding: 0 12px 0 46px;
+@media (max-width: 760px) {
+  .industry-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 18px; }
+  .industry-card { padding: 0; }
+  .industry-list h2 { font-size: 24px; }
+  .industry-card h3 { font-size: 18px; margin: 16px 0 8px; }
+  .industry-list section + section { margin-top: 45px; padding-top: 36px; }
+  #industry > p { margin-bottom: 32px; font-size: 16px; }
 }
-.industry-tools select { display: none; padding-left: 12px; }
-.industry-menu { border: 1px solid #e7e7e7; border-radius: 4px; overflow: hidden; }
-.industry-menu button {
-  width: 100%; padding: 17px 16px; text-align: left; background: white; color: #333;
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  border: 0; font-size: 15px; line-height: 1.4;
-}
-.industry-menu button + button { border-top: 1px solid #eee; }
-.industry-menu span { font-size: 13px; color: #777; }
-.industry-menu button:hover { background: #fafafa; }
-.industry-menu button[aria-pressed=true] {
-  box-shadow: inset 3px 0 var(--theme-base-color); background: #fff5f5; color: #c4141b; font-weight: 600;
-}
-.industry-menu button[aria-pressed=true] span { color: inherit; }
-#industry :focus-visible { outline: 2px solid var(--theme-base-color); outline-offset: -2px; }
-.industry-status { margin-bottom: 18px; }
-.industry-list section + section { margin-top: 0; }
-.industry-list section:not([hidden]) ~ section:not([hidden]) { margin-top: 32px; }
-.industry-list h2 { margin: 6px 0 24px; }
-.industry-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-.industry-card { grid-template-columns: minmax(76px, 26%) minmax(0,1fr); padding: 18px; gap: 18px; }
-.industry-card > span { top: 50%; transform: translateY(-50%); }
-.industry-card > div { padding-right: 22px; }
-.industry-card h3 { padding: 0; }
-@media (max-width: 1100px) {
-  .industry-layout:has(.industry-tools:not([hidden])) { grid-template-columns: minmax(0,1fr); gap: 20px; }
-  .industry-menu { display: none; }
-  .industry-tools select { display: block; }
-  .industry-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .industry-find { margin: 0; }
-  .industry-browsing .industry-list h2 { display: none; }
-}
-@media (max-width: 740px) {
-  #industry > p { margin-bottom: 18px; }
-  .industry-tools, .industry-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
-  .industry-list h2 { margin: 0 0 14px; font-size: 22px; }
-  .industry-card { padding: 14px 10px; gap: 12px; grid-template-columns: 24% minmax(0,1fr); }
-  .industry-card h3 { font-size: 17px; }
-  .industry-card p { font-size: 14px; }
+@media (max-width: 560px) {
+  .industry-grid { gap: 32px 14px; }
+  #industry .industry-card img { width: 32vw; height: 32vw; }
+  .industry-list h2 { margin-bottom: 24px; font-size: 22px; }
+  .industry-card h3 { font-size: 16px; min-height: 2.6em; display: grid; align-items: center; }
+  .industry-card p { font-size: 14px; line-height: 1.45; }
+  .industry-card span { display: none; }
+  .industry-storage .industry-card { gap: 14px; }
+  #industry .industry-storage img { width: 29%; }
+  .industry-storage h2 { margin-bottom: 10px; font-size: 18px; }
 }
