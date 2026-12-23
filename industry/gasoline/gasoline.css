@@ -79,3 +79,16 @@
   .fuel-nav button:disabled { color: #bbb; cursor: default; }
   .fuel-products { margin-top: 0; }
 }
+
+.fuel-services { margin-top: 24px; }
+.fuel-service { display: grid; grid-template-columns: 82px 1fr auto; align-items: center; gap: 32px; padding: 24px 34px; }
+.fuel-service + .fuel-service { border-top: 1px solid #e7e7e7; }
+.fuel-service h3 { margin: 0; font-size: 18px; }
+.fuel-service p { margin: 6px 0 0; }
+.fuel-service span { color: #aaa; font-size: 23px; }
+.fuel-service:hover span, .fuel-service:focus-visible span { color: var(--theme-base-color); }
+@media (max-width: 720px) {
+  .fuel-service { grid-template-columns: 54px 1fr; gap: 14px; padding: 18px; align-items: start; }
+  .fuel-service h3 { font-size: 16px; }
+  .fuel-service span { display: none; }
+}
