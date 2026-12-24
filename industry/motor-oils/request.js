@@ -42,6 +42,7 @@
 
 (() => {
   const row = document.querySelector('.fuel-products');
+  if (!row) return;
   const [prev, next] = document.querySelectorAll('.fuel-nav button');
   function update() {
     prev.disabled = row.scrollLeft < 2;
