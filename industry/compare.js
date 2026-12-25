@@ -21,31 +21,22 @@
     a.textContent = label.textContent.replace('→', '').trim();
     return a;
   }
-  more.after(makeLink(original.querySelector('.industry-storage a')));
   const groupTitle = compact.querySelector('#purpose-title');
-  const photos = {
-    'gasoline': 'warehouse.webp',
-    'motor-oils': 'oil.webp',
-    'avtokhimii': 'range.jpg',
-    'kraski': 'coatings.webp',
-    'lakokrasochnoy-produktsii': 'range.jpg',
-    'khimicheskikh-zhidkostey': 'line.jpg',
-    'smoly': 'range.jpg',
-    'rastvora': 'warehouse.webp',
-    'pestitsidov': 'line.jpg'
-  };
   function photoCard(source) {
     const a = makeLink(source);
-    const key = a.href.split('/').at(-2).replace('zhestyanaya-tara-dlya-', '');
+    const key = a.href.split('/').at(-2);
     const photo = document.createElement('img');
     photo.alt = '';
-    photo.src = photos[key] ? './images/applications/' + photos[key] : source.querySelector('img').src;
+    photo.src = './images/uses/' + key + '.webp';
     const label = document.createElement('span');
     label.textContent = a.textContent;
-    a.className = 'purpose-photo rounded-4 ' + (photos[key] ? key : 'packshot');
+    a.className = 'purpose-photo rounded-4';
     a.replaceChildren(photo, label);
     return a;
   }
+  const storage = photoCard(original.querySelector('.industry-storage a'));
+  storage.classList.add('purpose-storage');
+  more.parentElement.after(storage);
   function displayGroup(index, expanded = false) {
     active = index;
     options.forEach((button,i) => {
