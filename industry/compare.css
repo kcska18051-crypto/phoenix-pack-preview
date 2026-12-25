@@ -39,10 +39,36 @@
 }
 #purpose-links .gasoline img, #purpose-links .rastvora img { object-position: right center; }
 #purpose-links .khimicheskikh-zhidkostey img, #purpose-links .pestitsidov img { object-position: 65% center; }
-#purpose-links .packshot img { mix-blend-mode: multiply; object-position: center 4%; }
+/* A product on white needs its own space above the caption. */
+#purpose-links .purpose-photo.packshot {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #edf0f3;
+  padding-top: 8px;
+  row-gap: 6px;
+}
+#main #purpose-links .packshot img {
+  grid-area: 1 / 1 / 2 / 2;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  height: var(--frame, 100%);
+  top: var(--shift, 0%);
+}
+#purpose-links .packshot span { grid-area: 2 / 1; }
+/* Compensate for the different blank margins in the original catalogue shots. */
+#purpose-links img[src*="/rvn887"] { --frame: 158%; --shift: -55%; }
+#purpose-links img[src*="/aer903"] { --frame: 168%; --shift: -65%; }
+#purpose-links img[src*="/rr9a9"] { --frame: 144%; --shift: -43%; }
+#purpose-links img[src*="/9hnkt"] { --frame: 120%; --shift: -19%; }
+#purpose-links img[src*="/hydeq"] { --frame: 122%; --shift: -14%; }
+/* Anchor the shade to the caption, including when it wraps. */
+#purpose-links .purpose-photo span { position: relative; }
+#purpose-links .purpose-photo span::before {
+  content: ''; position: absolute; inset: -44px -32px -32px; z-index: -1;
+  background: linear-gradient(to bottom, transparent, rgba(11,17,26,.7) 44px, rgba(11,17,26,.92));
+}
 #purpose-links .purpose-photo::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg, rgba(11,17,26,.9), rgba(11,17,26,.56) 24%, rgba(11,17,26,.04) 73%);
 }
 #purpose-links .purpose-photo span { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; }
 #purpose-links .purpose-photo span::after { content: '→'; font-size: 25px; font-weight: 400; line-height: 1; }
