@@ -9,23 +9,42 @@
 .purpose-banner {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; align-items: center; min-height: clamp(230px, 20vw, 320px);
-  background: linear-gradient(115deg, #e7ebef, #fafbfc 65%, #eef1f4); padding: 24px 4%;
+  padding: 24px 4% 48px; background: #333743;
+  --plant: url("./images/applications/production.jpg");
+}
+/* Show only the machinery above the original products and the clear left end of the belt. */
+.purpose-banner::before, .purpose-banner::after {
+  content: ""; position: absolute; z-index: -1; right: 0;
+}
+.purpose-banner::before {
+  bottom: 26%; aspect-ratio: 1920 / 354; width: max(100%, 1040px);
+  background: linear-gradient(90deg, #0d141fc2, #0d141f78 49%, transparent 79%), var(--plant) center top / 100% auto;
+}
+.purpose-banner::after {
+  bottom: 0; height: 26%; width: 100%;
+  background: linear-gradient(90deg, #0d141f99, transparent), var(--plant) left 69% / 200% auto;
 }
 .purpose-cans {
-  position: absolute; right: 4%; top: 50%; transform: translateY(-50%); width: 38%; height: min(88%, 19vw);
-  display: flex; justify-content: center; align-items: end; mix-blend-mode: multiply;
+  position: absolute; right: 6%; bottom: 3%; width: 37%; height: min(89%, 19vw);
+  display: flex; justify-content: center; align-items: end;
+  filter: drop-shadow(0 3px 3px #11131bb3);
 }
+/* Each contour uses the coordinates of its square catalog photograph. */
 #main #purpose .purpose-cans img {
-  width: 59%; height: 100%; max-width: none; object-fit: contain; object-position: center bottom; flex: none;
-  mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent), linear-gradient(transparent, black 3% 97%, transparent);
-  mask-composite: intersect;
-  mix-blend-mode: multiply;
+  flex: none; width: auto; height: 100%; max-width: none; aspect-ratio: 1;
+  clip-path: polygon(27.3% 20%,28.3% 18.4%,52.8% 4%,54.5% 3.5%,57% 3.5%,74.8% 9.5%,76.2% 10.8%,76.2% 12%,75.8% 13%,69.8% 75%,69% 76.5%,51% 94.7%,49.5% 95.5%,46.5% 95.5%,45% 95%,31.3% 87%,30.6% 85%,27.7% 21%);
 }
-#main #purpose .purpose-cans img:first-child { width: 43%; height: 75%; margin-right: -20%; }
-#main #purpose .purpose-cans img:last-child { width: 42%; height: 66%; margin-left: -21%; }
+#main #purpose .purpose-cans img:first-child {
+  height: 76%; margin-right: -17%;
+  clip-path: polygon(20% 21%,21% 20%,43% 7%,46% 6.3%,49% 6.5%,78% 16%,80% 17.4%,81% 19%,80.2% 21%,73% 74%,57.6% 92.2%,55% 94%,52% 94.4%,49.5% 94%,27% 80%,25.3% 78%,20.3% 23%);
+}
+#main #purpose .purpose-cans img:last-child {
+  height: 70%; margin-left: -19%;
+  clip-path: polygon(22.2% 49%,23% 47%,42.5% 33.6%,45% 32.3%,48% 31.9%,50% 32.3%,74.5% 42.6%,76.5% 44%,77% 46%,76.3% 48%,72.8% 74%,72.2% 75.5%,57% 92.7%,55% 94%,52% 94.4%,49% 94%,26% 80%,25% 78%,22.5% 51%);
+}
 .purpose-copy { width: 56%; }
-#purpose #pagetitle { margin: 0; padding: 0; font-size: clamp(34px,3.4vw,54px); letter-spacing: -.02em; line-height: 1.12; color: #222; }
-.purpose-copy p { margin: 16px 0 0; font-size: clamp(17px,1.5vw,22px); line-height: 1.35; color: #444; }
+#purpose #pagetitle { margin: 0; padding: 0; font-size: clamp(34px,3.4vw,54px); letter-spacing: -.02em; line-height: 1.12; color: white; }
+.purpose-copy p { margin: 16px 0 0; font-size: clamp(17px,1.5vw,22px); line-height: 1.35; color: white; }
 .purpose-categories, #purpose-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .purpose-categories { margin: 22px 0; }
 .purpose-categories button { color: #292929; font-size: 18px; font-weight: 600; line-height: 1.35; text-align: left; border: 1px solid #dadada; border-radius: 4px; padding: 16px 24px; background: #fff; }
@@ -67,13 +86,21 @@
   #purpose .purpose-photo { padding: 16px; }
   .purpose-help h2 { font-size: 21px; }
 }
+@media(min-width: 741px) and (max-width: 1100px) {
+  .purpose-banner::before { right: min(0px, 55vw - 620px); }
+}
 @media(max-width: 740px) {
   .page-top .cowl:has(#layout-choice) { flex-direction: column; align-items: stretch; gap: 12px; }
   #layout-choice { order: -1; }
   #layout-choice button { flex: 1; padding: 8px; }
   .purpose-preview .page-top-wrapper .page-top { padding: 15px 0; }
   .purpose-banner { padding: 20px 20px 166px; align-items: start; }
-  .purpose-cans { inset: auto 0 8px; transform: none; margin: auto; width: min(95%, 320px); height: 150px; }
+  .purpose-banner::before {
+    width: 1300px; height: 74%; right: -12%;
+    background-image: linear-gradient(#0d141feb, #0d141f99 52%, transparent 95%), var(--plant);
+  }
+  .purpose-banner::after { background-size: auto, max(200%, 1420px) auto; }
+  .purpose-cans { inset: auto 0 8px; margin: auto; width: min(95%, 320px); height: 150px; }
   .purpose-copy { width: 100%; }
   #purpose #pagetitle { font-size: clamp(23px, 6vw, 30px); max-width: 18em; }
   .purpose-copy p { margin-top: 8px; font-size: 15px; }
