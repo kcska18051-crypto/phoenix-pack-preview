@@ -22,19 +22,52 @@
     return a;
   }
   more.after(makeLink(original.querySelector('.industry-storage a')));
+  const groupTitle = compact.querySelector('#purpose-title');
+  const photos = {
+    'gasoline': 'warehouse.webp',
+    'motor-oils': 'oil.webp',
+    'avtokhimii': 'range.jpg',
+    'kraski': 'coatings.webp',
+    'lakokrasochnoy-produktsii': 'range.jpg',
+    'khimicheskikh-zhidkostey': 'line.jpg',
+    'smoly': 'range.jpg',
+    'rastvora': 'warehouse.webp',
+    'pestitsidov': 'line.jpg'
+  };
+  function photoCard(source) {
+    const a = makeLink(source);
+    const key = a.href.split('/').at(-2).replace('zhestyanaya-tara-dlya-', '');
+    const photo = document.createElement('img');
+    photo.alt = '';
+    photo.src = photos[key] ? './images/applications/' + photos[key] : source.querySelector('img').src;
+    const label = document.createElement('span');
+    label.textContent = a.textContent;
+    a.className = 'purpose-photo rounded-4 ' + (photos[key] ? key : 'packshot');
+    a.replaceChildren(photo, label);
+    return a;
+  }
   function displayGroup(index, expanded = false) {
     active = index;
     options.forEach((button,i) => {
       button.setAttribute('aria-pressed', i === index);
       button.setAttribute('aria-controls', list.id);
     });
-    const links = [...groups[index].querySelectorAll('a')].map(makeLink);
-    list.replaceChildren(...(expanded ? links : links.slice(0,3)));
+    const links = [...groups[index].querySelectorAll('a')];
+    groupTitle.textContent = groups[index].querySelector('h2').textContent;
+    list.replaceChildren(...(expanded ? links : links.slice(0,3)).map(photoCard));
     more.hidden = links.length <= 3;
     more.textContent = expanded ? 'Свернуть' : 'Все варианты в категории';
     more.setAttribute('aria-expanded', expanded);
   }
-  options.forEach((button,i) => button.onclick = () => displayGroup(i));
+  options.forEach((button,i) => button.onclick = () => {
+    displayGroup(i);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) list.animate([{opacity: .45, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}], {duration: 240});
+    const panel = groupTitle.parentElement;
+    if (list.firstElementChild.getBoundingClientRect().bottom > innerHeight) {
+      panel.scrollIntoView({block: 'start', behavior: reduced ? 'instant' : 'smooth'});
+    }
+  });
   more.onclick = () => displayGroup(active, more.getAttribute('aria-expanded') !== 'true');
 
   function displayLayout(value) {
